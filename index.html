@@ -315,7 +315,7 @@
             </div>
 
             <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3F2EE]/45 gap-3">
-                <span>© 2026 SEAN LEUNG. ALL RIGHTS RESERVED.</span>
+                <span>© <span id="copyright-year">2026</span> SEAN LEUNG. ALL RIGHTS RESERVED.</span>
                 <span>HONG KONG SAR</span>
             </div>
         </div>
@@ -891,6 +891,12 @@
                     showCopied();
                 }
             });
+        }
+
+        // Dynamic Copyright Year
+        const copyrightYearEl = document.getElementById("copyright-year");
+        if (copyrightYearEl) {
+            copyrightYearEl.textContent = new Date().getFullYear();
         }
 
         // Initial Render
