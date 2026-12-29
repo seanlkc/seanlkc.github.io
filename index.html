@@ -180,6 +180,40 @@
             margin-bottom: 1.35rem;
         }
 
+        /* Video Thumbnail Hover Play Indicator & Lightbox */
+        .media-frame-video .play-indicator {
+            opacity: 0;
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .media-frame-video .play-indicator-pill {
+            transform: scale(0.9);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+        .cinema-card:hover .media-frame-video .play-indicator,
+        .media-frame-video:focus-visible .play-indicator {
+            opacity: 1;
+        }
+        .cinema-card:hover .media-frame-video .play-indicator-pill,
+        .media-frame-video:focus-visible .play-indicator-pill {
+            transform: scale(1);
+            background-color: rgba(242, 220, 0, 0.94);
+            border-color: var(--accent);
+            color: #0A0A0B;
+        }
+
+        .video-backdrop {
+            background: rgba(5, 6, 10, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        @keyframes video-spin {
+            to { transform: rotate(360deg); }
+        }
+        .video-spinner {
+            animation: video-spin 0.85s linear infinite;
+        }
+
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #0A0A0B; }
         ::-webkit-scrollbar-thumb { background: rgba(243, 242, 238, 0.24); border-radius: 999px; }
@@ -443,6 +477,60 @@
                     <button id="press-close-footer-btn" type="button" class="font-bold text-[#0B1736] hover:text-[#1D429B] uppercase tracking-[0.14em]">
                         Close Article ✕
                     </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dark Cinema Video Lightbox Modal -->
+    <div id="video-modal" class="video-backdrop fixed inset-0 z-[130] hidden items-center justify-center p-3 sm:p-6 md:p-8" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+        <div class="relative w-full max-w-4xl max-h-[94vh] bg-[#121215] text-[#F3F2EE] border border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+            <!-- Cinema Top Bar -->
+            <div class="bg-[#0A0A0B]/90 border-b border-white/10 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="video-modal-num" class="rounded-full bg-[#121215] border border-white/15 px-2.5 py-0.5 text-[10px] font-black text-[#F2DC00] tabular-nums shrink-0">01</span>
+                    <span id="video-modal-meta" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#F2DC00]/90 truncate"></span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <span id="video-modal-counter" class="hidden sm:inline text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F3F2EE]/45 tabular-nums">01 / 12</span>
+                    <button id="video-close-btn" type="button" aria-label="Close video player" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F2DC00] hover:text-[#0A0A0B] text-[#F3F2EE] flex items-center justify-center text-base leading-none font-bold transition-colors">
+                        ×
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Video Stage & Film Info -->
+            <div class="overflow-y-auto flex-1">
+                <!-- Responsive 16:9 Player -->
+                <div class="relative w-full aspect-video bg-[#0A0A0B]">
+                    <div id="video-loading" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0A0A0B] transition-opacity duration-300">
+                        <div class="video-spinner w-8 h-8 rounded-full border-2 border-white/15 border-t-[#F2DC00]"></div>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-[#F3F2EE]/55">Loading Film</span>
+                    </div>
+                    <iframe id="video-iframe" title="Film player" class="absolute inset-0 w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </div>
+
+                <!-- Film Details & Navigation Controls -->
+                <div class="px-4 sm:px-6 py-4 sm:py-5 bg-[#121215] border-t border-white/10">
+                    <h2 id="video-modal-title" class="text-lg sm:text-xl md:text-2xl font-extrabold uppercase tracking-tight text-[#F3F2EE]"></h2>
+                    <p id="video-modal-desc" class="text-xs sm:text-sm leading-relaxed text-[#F3F2EE]/65 mt-1.5 max-w-3xl"></p>
+
+                    <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button id="video-prev-btn" type="button" aria-label="Previous film" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F3F2EE]/85 hover:border-[#F2DC00] hover:text-[#F2DC00] transition-colors">
+                                <span>←</span>
+                                <span>Prev</span>
+                            </button>
+                            <button id="video-next-btn" type="button" aria-label="Next film" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F3F2EE]/85 hover:border-[#F2DC00] hover:text-[#F2DC00] transition-colors">
+                                <span>Next</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                        <a id="video-drive-link" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F3F2EE]/55 hover:text-[#F2DC00] transition-colors">
+                            <span>Open in Drive</span>
+                            <span>↗</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -713,6 +801,130 @@
             }
         });
 
+        // Dark Cinema Video Lightbox Controls
+        function getDriveFileId(url) {
+            if (!url) return null;
+            const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+            return match ? match[1] : null;
+        }
+
+        const VIDEO_WORKS = WORKS.filter(w => !w.openPressModal && Boolean(getDriveFileId(w.url)));
+        const videoModal = document.getElementById("video-modal");
+        const videoIframe = document.getElementById("video-iframe");
+        const videoLoading = document.getElementById("video-loading");
+        const videoModalNum = document.getElementById("video-modal-num");
+        const videoModalMeta = document.getElementById("video-modal-meta");
+        const videoModalCounter = document.getElementById("video-modal-counter");
+        const videoModalTitle = document.getElementById("video-modal-title");
+        const videoModalDesc = document.getElementById("video-modal-desc");
+        const videoDriveLink = document.getElementById("video-drive-link");
+        const videoCloseBtn = document.getElementById("video-close-btn");
+        const videoPrevBtn = document.getElementById("video-prev-btn");
+        const videoNextBtn = document.getElementById("video-next-btn");
+
+        let activeVideoIndex = -1;
+        let lastVideoTrigger = null;
+
+        function setVideoLoading(isLoading) {
+            if (!videoLoading) return;
+            if (isLoading) {
+                videoLoading.classList.remove("opacity-0", "pointer-events-none");
+                videoLoading.classList.add("opacity-100");
+            } else {
+                videoLoading.classList.remove("opacity-100");
+                videoLoading.classList.add("opacity-0", "pointer-events-none");
+            }
+        }
+
+        function loadVideoByIndex(index) {
+            if (!VIDEO_WORKS.length || !videoIframe) return;
+            activeVideoIndex = (index + VIDEO_WORKS.length) % VIDEO_WORKS.length;
+            const work = VIDEO_WORKS[activeVideoIndex];
+            const driveId = getDriveFileId(work.url);
+            if (!driveId) return;
+
+            if (videoModalNum) videoModalNum.textContent = work.num;
+            if (videoModalMeta) videoModalMeta.textContent = `${work.client} · ${work.format}`;
+            if (videoModalCounter) {
+                const pos = String(activeVideoIndex + 1).padStart(2, "0");
+                const total = String(VIDEO_WORKS.length).padStart(2, "0");
+                videoModalCounter.textContent = `${pos} / ${total}`;
+            }
+            if (videoModalTitle) videoModalTitle.textContent = work.title;
+            if (videoModalDesc) videoModalDesc.textContent = work.desc;
+            if (videoDriveLink) videoDriveLink.href = work.url;
+
+            setVideoLoading(true);
+            videoIframe.title = `${work.client} — ${work.title}`;
+            videoIframe.src = `https://drive.google.com/file/d/${driveId}/preview`;
+        }
+
+        function openVideoModal(workId, triggerEl) {
+            if (!videoModal) return;
+            const idx = VIDEO_WORKS.findIndex(w => w.id === Number(workId));
+            if (idx === -1) return;
+            lastVideoTrigger = triggerEl || document.activeElement;
+            loadVideoByIndex(idx);
+            videoModal.classList.remove("hidden");
+            videoModal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+            if (videoCloseBtn) videoCloseBtn.focus();
+        }
+
+        function closeVideoModal() {
+            if (!videoModal || videoModal.classList.contains("hidden")) return;
+            videoModal.classList.add("hidden");
+            videoModal.classList.remove("flex");
+            document.body.style.overflow = "";
+            activeVideoIndex = -1;
+            if (videoIframe) {
+                videoIframe.src = "about:blank";
+                videoIframe.removeAttribute("src");
+            }
+            setVideoLoading(true);
+            if (lastVideoTrigger && typeof lastVideoTrigger.focus === "function") {
+                lastVideoTrigger.focus();
+            }
+            lastVideoTrigger = null;
+        }
+
+        if (videoIframe) {
+            videoIframe.addEventListener("load", () => {
+                if (activeVideoIndex !== -1 && videoIframe.getAttribute("src")) {
+                    setVideoLoading(false);
+                }
+            });
+        }
+
+        if (videoCloseBtn) videoCloseBtn.addEventListener("click", closeVideoModal);
+        if (videoPrevBtn) {
+            videoPrevBtn.addEventListener("click", () => {
+                if (activeVideoIndex !== -1) loadVideoByIndex(activeVideoIndex - 1);
+            });
+        }
+        if (videoNextBtn) {
+            videoNextBtn.addEventListener("click", () => {
+                if (activeVideoIndex !== -1) loadVideoByIndex(activeVideoIndex + 1);
+            });
+        }
+        if (videoModal) {
+            videoModal.addEventListener("click", (e) => {
+                if (e.target === videoModal) closeVideoModal();
+            });
+        }
+        document.addEventListener("keydown", (e) => {
+            if (!videoModal || videoModal.classList.contains("hidden")) return;
+            if (e.key === "Escape") {
+                closeVideoModal();
+            } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                loadVideoByIndex(activeVideoIndex - 1);
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                loadVideoByIndex(activeVideoIndex + 1);
+            }
+        });
+
 
         // Category Filter Pills
         function renderCategoryFilters() {
@@ -745,24 +957,46 @@
 
             gridEl.innerHTML = filtered.map((work, idx) => {
                 const isLead = state.category === "all" && idx === 0;
+                const isVideo = !work.openPressModal && Boolean(getDriveFileId(work.url));
                 const actionButton = work.openPressModal
                     ? `<button type="button" data-open-press="true"
                             class="inline-flex items-center gap-2 rounded-full bg-[#F3F2EE]/10 border border-white/25 px-5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
                             <span>${work.cta}</span>
                             <span>↗</span>
                        </button>`
-                    : `<a href="${work.url}" target="_blank" rel="noopener"
-                            class="inline-flex items-center gap-2 rounded-full bg-[#F3F2EE]/10 border border-white/25 px-5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
-                            <span>${work.cta}</span>
-                            <span>↗</span>
-                       </a>`;
+                    : isVideo
+                        ? `<button type="button" data-open-video="${work.id}"
+                                class="inline-flex items-center gap-2 rounded-full bg-[#F3F2EE]/10 border border-white/25 px-5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
+                                <span>${work.cta}</span>
+                                <span>↗</span>
+                           </button>`
+                        : `<a href="${work.url}" target="_blank" rel="noopener"
+                                class="inline-flex items-center gap-2 rounded-full bg-[#F3F2EE]/10 border border-white/25 px-5 py-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#F3F2EE] hover:bg-[#F2DC00] hover:text-[#0A0A0B] hover:border-[#F2DC00] transition-colors">
+                                <span>${work.cta}</span>
+                                <span>↗</span>
+                           </a>`;
+
+                const playOverlay = isVideo
+                    ? `<div class="play-indicator absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="play-indicator-pill w-14 h-14 rounded-full bg-[#0A0A0B]/70 backdrop-blur-md border border-white/25 flex items-center justify-center text-[#F3F2EE] shadow-xl">
+                                <svg class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M8 5.14v14l11-7-11-7z"/>
+                                </svg>
+                            </span>
+                       </div>`
+                    : "";
+
+                const mediaFrameAttrs = isVideo
+                    ? `class="media-frame media-frame-video cursor-pointer" data-open-video="${work.id}" role="button" tabindex="0" aria-label="Watch ${work.title}"`
+                    : `class="media-frame"`;
 
                 return `
                     <article class="cinema-card rounded-2xl overflow-hidden flex flex-col justify-between ${isLead ? "md:col-span-2" : ""}">
                         <div>
-                            <div class="media-frame">
+                            <div ${mediaFrameAttrs}>
                                 <img src="${work.img}" alt="${work.title}" loading="lazy" referrerpolicy="no-referrer" class="media-img">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15"></div>
+                                ${playOverlay}
                                 <div class="absolute top-3.5 right-3.5">
                                     <span class="rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-2.5 py-1 text-[10px] font-black text-[#F2DC00] tabular-nums">${work.num}</span>
                                 </div>
@@ -789,6 +1023,17 @@
             gridEl.querySelectorAll("img").forEach(bindImageFallback);
             gridEl.querySelectorAll("[data-open-press]").forEach(btn => {
                 btn.addEventListener("click", openPressModal);
+            });
+            gridEl.querySelectorAll("[data-open-video]").forEach(el => {
+                el.addEventListener("click", () => openVideoModal(el.dataset.openVideo, el));
+                if (el.getAttribute("role") === "button") {
+                    el.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            openVideoModal(el.dataset.openVideo, el);
+                        }
+                    });
+                }
             });
         }
 
