@@ -1004,8 +1004,14 @@
                     : `<div class="media-frame">${mediaFrameInner}
                             </div>`;
 
+                const cardAttrs = work.openPressModal
+                    ? `data-card-press="true" role="button" tabindex="0" aria-label="Read press article: ${work.title}"`
+                    : isVideo
+                        ? `data-card-video="${work.id}" data-card-url="${work.url}"`
+                        : `data-card-url="${work.url}"`;
+
                 return `
-                    <article class="cinema-card rounded-2xl overflow-hidden flex flex-col justify-between ${isLead ? "md:col-span-2" : ""}">
+                    <article class="cinema-card cursor-pointer rounded-2xl overflow-hidden flex flex-col justify-between ${isLead ? "md:col-span-2" : ""}" ${cardAttrs}>
                         <div>
                             ${mediaFrame}
                             <div class="p-5 md:p-6">
@@ -1037,6 +1043,33 @@
                     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                     e.preventDefault();
                     openVideoModal(el.dataset.openVideo, el);
+                });
+            });
+            gridEl.querySelectorAll("[data-card-press]").forEach(card => {
+                card.addEventListener("click", (e) => {
+                    if (e.target.closest("a, button")) return;
+                    if (window.getSelection && window.getSelection().toString()) return;
+                    openPressModal();
+                });
+                card.addEventListener("keydown", (e) => {
+                    if (e.target !== card) return;
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openPressModal();
+                    }
+                });
+            });
+            gridEl.querySelectorAll("[data-card-video]").forEach(card => {
+                card.addEventListener("click", (e) => {
+                    if (e.target.closest("a, button")) return;
+                    if (window.getSelection && window.getSelection().toString()) return;
+                    const workId = card.dataset.cardVideo;
+                    const url = card.dataset.cardUrl;
+                    if (shouldUseVideoLightbox() && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+                        openVideoModal(workId, card);
+                    } else if (url) {
+                        window.open(url, "_blank", "noopener,noreferrer");
+                    }
                 });
             });
         }
