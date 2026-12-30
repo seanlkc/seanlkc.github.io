@@ -2,6 +2,11 @@
 
 Permanent brand guidelines and operating rules for maintaining `seanlkc.github.io`.
 
+## Communication Language
+
+- Always reply and explain changes to Sean in natural Hong Kong Traditional Chinese (Cantonese), in a warm, concise, peer-like tone (avoid Mainland Chinese phrasing, Taiwanese phrasing, or stiff formal/AI-sounding prose).
+- Keep all website copy, HTML/CSS/JS code, filenames, and Git commit messages in crisp, natural English.
+
 ## 1. Visual & Technical Guardrails
 
 - **Dark Cinema Aesthetic**: Preserve the existing editorial design system — `--bg-cinema` (`#0A0A0B`), `--bg-elevated` (`#121215`), `--accent` (`#F2DC00`), `--text-primary` (`#F3F2EE`), typography (`Instrument Serif`, `Inter`, `Newsreader`), and subtle film grain overlay.
