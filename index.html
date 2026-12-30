@@ -345,12 +345,18 @@
                         <span>Connect on LinkedIn</span>
                         <span>↗</span>
                     </a>
-                    <button id="email-copy-btn" type="button" class="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.04] text-[#F3F2EE] px-8 py-4 text-xs md:text-sm font-extrabold uppercase tracking-[0.16em] hover:border-[#F2DC00] hover:text-[#F2DC00] transition-all hover:-translate-y-0.5 min-w-[172px]">
-                        <span id="email-copy-label">Email Me</span>
+                    <button id="email-copy-btn" type="button" aria-label="Copy email address leungfoonkc@gmail.com" class="inline-grid place-items-center rounded-full border border-white/25 bg-white/[0.04] text-[#F3F2EE] px-7 md:px-8 py-4 text-xs md:text-sm font-semibold tracking-[0.06em] hover:border-[#F2DC00] hover:text-[#F2DC00] transition-all hover:-translate-y-0.5">
+                        <span id="email-copy-default" class="col-start-1 row-start-1 inline-flex items-center justify-center gap-2.5 transition-opacity duration-150">
+                            <span>leungfoonkc@gmail.com</span>
+                            <svg class="w-3.5 h-3.5 md:w-4 md:h-4 opacity-70 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </span>
+                        <span id="email-copy-copied" class="col-start-1 row-start-1 inline-flex items-center justify-center opacity-0 invisible pointer-events-none select-none transition-opacity duration-150" aria-hidden="true">
+                            Copied ✓
+                        </span>
                     </button>
-                </div>
-                <div class="mt-6">
-                    <a href="mailto:leungfoonkc@gmail.com" class="inline-block text-xs font-medium tracking-[0.14em] text-[#F3F2EE]/45 hover:text-[#F2DC00] transition-colors">leungfoonkc@gmail.com</a>
                 </div>
             </div>
 
@@ -1094,17 +1100,24 @@
 
         // One-Click Copy Email Button
         const emailCopyBtn = document.getElementById("email-copy-btn");
-        const emailCopyLabel = document.getElementById("email-copy-label");
+        const emailCopyDefault = document.getElementById("email-copy-default");
+        const emailCopyCopied = document.getElementById("email-copy-copied");
         let emailCopyTimer = null;
-        if (emailCopyBtn && emailCopyLabel) {
+        if (emailCopyBtn && emailCopyDefault && emailCopyCopied) {
             emailCopyBtn.addEventListener("click", () => {
                 const email = "leungfoonkc@gmail.com";
                 const showCopied = () => {
-                    emailCopyLabel.textContent = "Email Copied ✓";
+                    emailCopyDefault.classList.add("opacity-0", "invisible");
+                    emailCopyDefault.setAttribute("aria-hidden", "true");
+                    emailCopyCopied.classList.remove("opacity-0", "invisible");
+                    emailCopyCopied.setAttribute("aria-hidden", "false");
                     emailCopyBtn.classList.add("border-[#F2DC00]", "text-[#F2DC00]");
                     if (emailCopyTimer) clearTimeout(emailCopyTimer);
                     emailCopyTimer = setTimeout(() => {
-                        emailCopyLabel.textContent = "Email Me";
+                        emailCopyDefault.classList.remove("opacity-0", "invisible");
+                        emailCopyDefault.removeAttribute("aria-hidden");
+                        emailCopyCopied.classList.add("opacity-0", "invisible");
+                        emailCopyCopied.setAttribute("aria-hidden", "true");
                         emailCopyBtn.classList.remove("border-[#F2DC00]", "text-[#F2DC00]");
                     }, 2000);
                 };
