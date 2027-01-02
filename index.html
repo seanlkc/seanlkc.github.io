@@ -100,24 +100,6 @@
             border-bottom: 1px solid var(--border-subtle);
         }
 
-        /* Filter pills */
-        .filter-pill {
-            border: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-            background: transparent;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .filter-pill:hover {
-            border-color: var(--border-strong);
-            color: var(--text-primary);
-        }
-        .filter-pill.is-active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: #0A0A0B;
-            font-weight: 700;
-        }
-
         /* Cinema project card */
         .cinema-card {
             background: var(--bg-elevated);
@@ -234,7 +216,7 @@
             </a>
 
             <div class="hidden md:flex items-center gap-8">
-                <a href="#works" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Works (13)</a>
+                <a href="#works" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Works (<span data-works-count>13</span>)</a>
                 <a href="#awards" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Awards</a>
                 <a href="#experience" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Experience</a>
                 <a href="#contact" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#F3F2EE]/70 hover:text-[#F2DC00] transition-colors">Contact</a>
@@ -251,7 +233,7 @@
         <!-- Mobile Dropdown -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0A0A0B]/95 px-5 py-4">
             <div class="flex flex-col gap-3">
-                <a href="#works" class="mobile-nav-link text-xs font-bold uppercase tracking-[0.2em] text-[#F3F2EE]/80 hover:text-[#F2DC00] py-1">Works (13)</a>
+                <a href="#works" class="mobile-nav-link text-xs font-bold uppercase tracking-[0.2em] text-[#F3F2EE]/80 hover:text-[#F2DC00] py-1">Works (<span data-works-count>13</span>)</a>
                 <a href="#awards" class="mobile-nav-link text-xs font-bold uppercase tracking-[0.2em] text-[#F3F2EE]/80 hover:text-[#F2DC00] py-1">Awards</a>
                 <a href="#experience" class="mobile-nav-link text-xs font-bold uppercase tracking-[0.2em] text-[#F3F2EE]/80 hover:text-[#F2DC00] py-1">Experience</a>
                 <a href="#contact" class="mobile-nav-link text-xs font-bold uppercase tracking-[0.2em] text-[#F3F2EE]/80 hover:text-[#F2DC00] py-1">Contact</a>
@@ -277,20 +259,15 @@
         </div>
     </header>
 
-    <!-- Section 2: Selected Works (Filterable Cinema Grid) -->
+    <!-- Section 2: Selected Works (Cinema Grid) -->
     <section id="works" class="py-20 md:py-28 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-5 md:px-10">
 
             <!-- Section Header -->
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-white/15">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 md:mb-12 border-b border-white/15">
                 <h2 class="section-display uppercase text-[#F3F2EE]">
                     SELECTED WORKS
                 </h2>
-            </div>
-
-            <!-- Category Filter Bar -->
-            <div class="mb-10">
-                <div id="category-filters" class="flex flex-wrap items-center gap-2"></div>
             </div>
 
             <!-- Cinema Grid View -->
@@ -722,17 +699,6 @@
             { period: "Feb 2017 — Sep 2017", agency: "DDB Hong Kong", role: "SCW", current: false }
         ];
 
-        const CATEGORIES = [
-            { key: "all", label: "All Works", count: WORKS.length },
-            { key: "integrated", label: "01 Integrated & Thematic", count: WORKS.filter(w => w.category === "integrated").length },
-            { key: "films", label: "02 Films & Branded Entertainment", count: WORKS.filter(w => w.category === "films").length },
-            { key: "cultural", label: "03 Cultural Impact & Activation", count: WORKS.filter(w => w.category === "cultural").length }
-        ];
-
-        const state = {
-            category: "all"
-        };
-
         // Live HKT Clock
         function updateHKT() {
             const el = document.getElementById("hkt-clock");
@@ -934,37 +900,12 @@
         });
 
 
-        // Category Filter Pills
-        function renderCategoryFilters() {
-            const container = document.getElementById("category-filters");
-            container.innerHTML = CATEGORIES.map(cat => `
-                <button type="button" data-cat="${cat.key}"
-                    class="filter-pill rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] ${state.category === cat.key ? "is-active" : ""}">
-                    ${cat.label} <span class="opacity-65 ml-1">(${cat.count})</span>
-                </button>
-            `).join("");
-
-            container.querySelectorAll("button").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    state.category = btn.dataset.cat;
-                    renderCategoryFilters();
-                    renderWorks();
-                });
-            });
-        }
-
-        function getFilteredWorks() {
-            if (state.category === "all") return WORKS;
-            return WORKS.filter(w => w.category === state.category);
-        }
-
         // Render Works (Cinema Grid)
         function renderWorks() {
-            const filtered = getFilteredWorks();
             const gridEl = document.getElementById("works-grid-container");
 
-            gridEl.innerHTML = filtered.map((work, idx) => {
-                const isLead = state.category === "all" && idx === 0;
+            gridEl.innerHTML = WORKS.map((work, idx) => {
+                const isLead = idx === 0;
                 const isVideo = !work.openPressModal && Boolean(getDriveFileId(work.url));
                 const actionButton = work.openPressModal
                     ? `<button type="button" data-open-press="true"
@@ -1182,6 +1123,11 @@
             });
         }
 
+        // Dynamic Nav Works Count
+        document.querySelectorAll("[data-works-count]").forEach(el => {
+            el.textContent = WORKS.length;
+        });
+
         // Dynamic Copyright Year
         const copyrightYearEl = document.getElementById("copyright-year");
         if (copyrightYearEl) {
@@ -1189,7 +1135,6 @@
         }
 
         // Initial Render
-        renderCategoryFilters();
         renderWorks();
         renderExperience();
         renderAwards();
